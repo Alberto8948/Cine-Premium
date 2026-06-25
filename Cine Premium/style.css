@@ -1,0 +1,661 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f1117;
+color:white;
+overflow-x:hidden;
+}
+
+/* =========================
+HEADER
+========================= */
+
+.header{
+position:fixed;
+top:0;
+width:100%;
+height:75px;
+background:rgba(15,17,23,.95);
+backdrop-filter:blur(15px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-size:1.7rem;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:10px;
+color:#ffcc00;
+}
+
+.logo i{
+font-size:1.8rem;
+}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ffcc00;
+}
+
+.header-icons button{
+background:none;
+border:none;
+color:white;
+font-size:1.2rem;
+cursor:pointer;
+position:relative;
+}
+
+#favCount{
+position:absolute;
+top:-10px;
+right:-10px;
+background:red;
+width:20px;
+height:20px;
+border-radius:50%;
+font-size:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1920')
+center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.hero-overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+text-align:center;
+max-width:800px;
+padding:20px;
+}
+
+.hero-content h1{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:1.3rem;
+margin-bottom:30px;
+color:#ddd;
+}
+
+.hero-btn{
+padding:15px 35px;
+background:#ffcc00;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero-btn:hover{
+transform:scale(1.05);
+}
+
+/* =========================
+SECTIONS
+========================= */
+
+.section-title{
+padding:50px 40px 10px;
+}
+
+.section-title h2{
+font-size:2rem;
+}
+
+.section-main{
+padding:50px 40px 20px;
+font-size:2rem;
+}
+
+/* =========================
+CAROUSEL
+========================= */
+
+.carousel-section{
+padding:40px;
+}
+
+.carousel-section h2{
+margin-bottom:20px;
+}
+
+.carousel{
+position:relative;
+overflow:hidden;
+}
+
+.carousel-track{
+display:flex;
+gap:20px;
+overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:10px;
+}
+
+.carousel-track::-webkit-scrollbar{
+display:none;
+}
+
+.carousel-card{
+min-width:250px;
+height:380px;
+border-radius:15px;
+overflow:hidden;
+position:relative;
+}
+
+.carousel-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.carousel-btn{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:#ffcc00;
+border:none;
+width:45px;
+height:45px;
+border-radius:50%;
+cursor:pointer;
+z-index:10;
+}
+
+.carousel-btn.left{
+left:0;
+}
+
+.carousel-btn.right{
+right:0;
+}
+
+/* =========================
+FILTERS
+========================= */
+
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+padding:30px 40px;
+}
+
+.search-box{
+position:relative;
+flex:1;
+min-width:250px;
+}
+
+.search-box input{
+width:100%;
+padding:15px;
+border-radius:10px;
+border:none;
+background:#1a1d27;
+color:white;
+}
+
+.search-box i{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.filters select{
+padding:15px;
+border:none;
+border-radius:10px;
+background:#1a1d27;
+color:white;
+}
+
+/* =========================
+MOVIES GRID
+========================= */
+
+.movies-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.movie-card{
+background:#1a1d27;
+border-radius:15px;
+overflow:hidden;
+transition:.3s;
+position:relative;
+}
+
+.movie-card:hover{
+transform:translateY(-8px);
+}
+
+.movie-card img{
+width:100%;
+height:380px;
+object-fit:cover;
+}
+
+.movie-info{
+padding:15px;
+}
+
+.movie-info h3{
+margin-bottom:10px;
+}
+
+.movie-info p{
+color:#bbb;
+font-size:.9rem;
+margin-bottom:5px;
+}
+
+.movie-price{
+font-size:1.2rem;
+font-weight:bold;
+color:#ffcc00;
+margin-top:10px;
+}
+
+.movie-buttons{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.buy-btn{
+flex:1;
+padding:10px;
+border:none;
+background:#ffcc00;
+font-weight:bold;
+cursor:pointer;
+border-radius:8px;
+}
+
+.favorite-btn{
+width:45px;
+border:none;
+background:#252836;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* =========================
+MODAL
+========================= */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+.modal-content{
+background:#161922;
+padding:30px;
+border-radius:15px;
+width:100%;
+max-width:700px;
+max-height:90vh;
+overflow:auto;
+position:relative;
+}
+
+.large{
+max-width:1000px;
+}
+
+.closeModal,
+.closePurchase,
+.closeSeats{
+position:absolute;
+right:20px;
+top:15px;
+font-size:30px;
+cursor:pointer;
+}
+
+/* =========================
+SEATS
+========================= */
+
+.screen{
+background:white;
+height:12px;
+border-radius:50px;
+margin:25px auto;
+width:90%;
+box-shadow:0 0 20px white;
+text-align:center;
+color:black;
+font-size:12px;
+padding-top:10px;
+}
+
+#seatGrid{
+display:grid;
+grid-template-columns:repeat(10,1fr);
+gap:10px;
+margin:30px 0;
+}
+
+.seat{
+width:35px;
+height:35px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.available{
+background:#22c55e;
+}
+
+.occupied{
+background:#ef4444;
+cursor:not-allowed;
+}
+
+.selected{
+background:#facc15;
+}
+
+.seat-legend{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-bottom:20px;
+}
+
+.selected-info{
+text-align:center;
+margin:20px 0;
+}
+
+#continuePayment{
+width:100%;
+padding:15px;
+background:#ffcc00;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* =========================
+PAYMENT
+========================= */
+
+.payment-methods{
+display:flex;
+gap:10px;
+margin:20px 0;
+}
+
+.paymentBtn{
+flex:1;
+padding:12px;
+border:none;
+background:#252836;
+color:white;
+cursor:pointer;
+border-radius:8px;
+}
+
+.paymentBtn.active{
+background:#ffcc00;
+color:black;
+font-weight:bold;
+}
+
+.fakeQr{
+width:250px;
+height:250px;
+margin:auto;
+background:white;
+color:black;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+border-radius:15px;
+}
+
+#pixArea,
+#cardArea{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+#pixCode,
+#cardArea input{
+padding:15px;
+border:none;
+border-radius:10px;
+background:#252836;
+color:white;
+}
+
+.card-row{
+display:flex;
+gap:10px;
+}
+
+#timer{
+text-align:center;
+font-size:1.5rem;
+font-weight:bold;
+color:#22c55e;
+}
+
+#simulatePix,
+#finishCard{
+padding:15px;
+background:#ffcc00;
+border:none;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* =========================
+INGRESSO
+========================= */
+
+.ticket{
+max-width:600px;
+}
+
+#ticketContent{
+background:#252836;
+padding:20px;
+border-radius:12px;
+margin:20px 0;
+}
+
+#downloadPDF{
+width:100%;
+padding:15px;
+border:none;
+background:#22c55e;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+/* =========================
+PROMOS
+========================= */
+
+.promo-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.promo-card{
+background:#1a1d27;
+padding:30px;
+border-radius:15px;
+text-align:center;
+transition:.3s;
+}
+
+.promo-card:hover{
+transform:translateY(-5px);
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+background:#090b10;
+padding:50px 40px;
+margin-top:50px;
+}
+
+.footer-content{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.footer-content h3,
+.footer-content h4{
+margin-bottom:15px;
+}
+
+.footer-content i{
+font-size:1.5rem;
+margin-right:10px;
+cursor:pointer;
+}
+
+.copyright{
+text-align:center;
+margin-top:30px;
+color:#888;
+}
+
+/* =========================
+ANIMATIONS
+========================= */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.movie-card,
+.promo-card{
+animation:fadeUp .5s ease;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.header{
+padding:0 20px;
+}
+
+nav{
+display:none;
+}
+
+.hero-content h1{
+font-size:2.5rem;
+}
+
+.filters{
+flex-direction:column;
+}
+
+#seatGrid{
+grid-template-columns:repeat(5,1fr);
+}
+
+.card-row{
+flex-direction:column;
+}
+
+.movies-grid{
+padding:20px;
+}
+
+}

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cine Premium</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<!-- ========================= -->
+<!-- HEADER -->
+<!-- ========================= -->
+
+<header class="header">
+
+<div class="logo">
+<i class="fas fa-film"></i>
+<span>Cine Premium</span>
+</div>
+
+<nav>
+
+<a href="#inicio">Início</a>
+<a href="#filmes">Filmes</a>
+<a href="#promocoes">Promoções</a>
+<a href="#cartaz">Em Cartaz</a>
+<a href="#contato">Contato</a>
+
+</nav>
+
+<div class="header-icons">
+
+<button id="favoritesBtn">
+<i class="fa-solid fa-heart"></i>
+<span id="favCount">0</span>
+</button>
+
+</div>
+
+</header>
+
+<!-- ========================= -->
+<!-- HERO -->
+<!-- ========================= -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+
+<h1>
+A Melhor Experiência de Cinema
+</h1>
+
+<p>
+Compre ingressos online para os maiores lançamentos do mundo.
+</p>
+
+<button class="hero-btn">
+Ver Filmes
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CARROSSEL -->
+<!-- ========================= -->
+
+<section class="carousel-section">
+
+<h2>Destaques</h2>
+
+<div class="carousel">
+
+<button class="carousel-btn left">
+<i class="fas fa-chevron-left"></i>
+</button>
+
+<div class="carousel-track" id="carouselTrack">
+
+</div>
+
+<button class="carousel-btn right">
+<i class="fas fa-chevron-right"></i>
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FILTROS -->
+<!-- ========================= -->
+
+<section class="filters">
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Pesquisar filmes..."
+>
+
+<i class="fas fa-search"></i>
+
+</div>
+
+<select id="genreFilter">
+
+<option value="">Todos Gêneros</option>
+
+<option>Ação</option>
+<option>Aventura</option>
+<option>Drama</option>
+<option>Comédia</option>
+<option>Terror</option>
+<option>Ficção Científica</option>
+<option>Animação</option>
+
+</select>
+
+<select id="priceFilter">
+
+<option value="">Todos Preços</option>
+
+<option value="20">
+Até R$20
+</option>
+
+<option value="30">
+Até R$30
+</option>
+
+<option value="40">
+Até R$40
+</option>
+
+</select>
+
+<select id="sortFilter">
+
+<option value="">
+Ordenar
+</option>
+
+<option value="name">
+Nome
+</option>
+
+<option value="price">
+Preço
+</option>
+
+</select>
+
+</section>
+
+<!-- ========================= -->
+<!-- MAIS ASSISTIDOS -->
+<!-- ========================= -->
+
+<section class="section-title">
+
+<h2>Mais Assistidos</h2>
+
+</section>
+
+<section class="movies-grid" id="popularMovies">
+
+</section>
+
+<!-- ========================= -->
+<!-- LANÇAMENTOS -->
+<!-- ========================= -->
+
+<section class="section-title">
+
+<h2>Lançamentos</h2>
+
+</section>
+
+<section class="movies-grid" id="launchMovies">
+
+</section>
+
+<!-- ========================= -->
+<!-- CATÁLOGO -->
+<!-- ========================= -->
+
+<section id="filmes">
+
+<div class="catalog-header">
+
+<h2>Catálogo Completo</h2>
+
+<p>
+100 Filmes Disponíveis
+</p>
+
+</div>
+
+<div class="movies-grid" id="moviesContainer">
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- MODAL FILME -->
+<!-- ========================= -->
+
+<div class="modal" id="movieModal">
+
+<div class="modal-content large">
+
+<span class="closeModal">
+&times;
+</span>
+
+<div id="movieDetails">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- MODAL COMPRA -->
+<!-- ========================= -->
+
+<div class="modal" id="purchaseModal">
+
+<div class="modal-content">
+
+<span class="closePurchase">
+&times;
+</span>
+
+<h2 id="purchaseMovieName">
+
+</h2>
+
+<div class="ticket-info">
+
+<p>
+Preço:
+<span id="ticketPrice"></span>
+</p>
+
+<label>
+Horário
+</label>
+
+<select id="sessionTime">
+
+<option>14:00</option>
+<option>16:00</option>
+<option>18:00</option>
+<option>20:00</option>
+<option>22:00</option>
+
+</select>
+
+<label>
+Quantidade
+</label>
+
+<input
+type="number"
+id="ticketQuantity"
+min="1"
+value="1"
+>
+
+<button id="selectSeatsBtn">
+Selecionar Assentos
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- SALA CINEMA -->
+<!-- ========================= -->
+
+<div class="modal" id="seatsModal">
+
+<div class="modal-content cinema-modal">
+
+<span class="closeSeats">
+&times;
+</span>
+
+<h2>Selecione os Assentos</h2>
+
+<div class="screen">
+
+TELA
+
+</div>
+
+<div id="seatGrid">
+
+</div>
+
+<div class="seat-legend">
+
+<div>
+<span class="seat available"></span>
+Disponível
+</div>
+
+<div>
+<span class="seat occupied"></span>
+Ocupado
+</div>
+
+<div>
+<span class="seat selected"></span>
+Selecionado
+</div>
+
+</div>
+
+<div class="selected-info">
+
+<p>
+Assentos:
+<span id="selectedSeats"></span>
+</p>
+
+<p>
+Quantidade:
+<span id="seatCount">0</span>
+</p>
+
+<p>
+Total:
+R$
+<span id="seatTotal">0</span>
+</p>
+
+</div>
+
+<button id="continuePayment">
+
+Ir para Pagamento
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- PAGAMENTO -->
+<!-- ========================= -->
+
+<div class="modal" id="paymentModal">
+
+<div class="modal-content">
+
+<h2>Pagamento</h2>
+
+<div class="payment-methods">
+
+<button class="paymentBtn active"
+data-method="pix">
+
+PIX
+
+</button>
+
+<button class="paymentBtn"
+data-method="credit">
+
+Crédito
+
+</button>
+
+<button class="paymentBtn"
+data-method="debit">
+
+Débito
+
+</button>
+
+</div>
+
+<div id="pixArea">
+
+<div class="fakeQr">
+
+QR CODE PIX
+
+</div>
+
+<input
+type="text"
+readonly
+value="00020126580014BR.GOV.BCB.PIX123456789"
+id="pixCode"
+>
+
+<div id="timer">
+
+10:00
+
+</div>
+
+<button id="simulatePix">
+
+Simular Pagamento
+
+</button>
+
+</div>
+
+<div id="cardArea">
+
+<input
+type="text"
+id="cardName"
+placeholder="Nome do Titular"
+>
+
+<input
+type="text"
+id="cardNumber"
+placeholder="Número do Cartão"
+>
+
+<div class="card-row">
+
+<input
+type="text"
+id="cardDate"
+placeholder="MM/AA"
+>
+
+<input
+type="text"
+id="cardCVV"
+placeholder="CVV"
+>
+
+</div>
+
+<button id="finishCard">
+
+Finalizar Compra
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- INGRESSO -->
+<!-- ========================= -->
+
+<div class="modal" id="ticketModal">
+
+<div class="modal-content ticket">
+
+<h2>
+Ingresso Digital
+</h2>
+
+<div id="ticketContent">
+
+</div>
+
+<button id="downloadPDF">
+
+Baixar PDF
+
+</button>
+
+<button onclick="window.print()">
+
+Imprimir
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- PROMOÇÕES -->
+<!-- ========================= -->
+
+<section id="promocoes">
+
+<h2 class="section-main">
+Promoções
+</h2>
+
+<div class="promo-grid">
+
+<div class="promo-card">
+
+<h3>Combo Casal</h3>
+
+<p>
+2 ingressos + pipoca
+</p>
+
+</div>
+
+<div class="promo-card">
+
+<h3>Combo Família</h3>
+
+<p>
+4 ingressos + refrigerante
+</p>
+
+</div>
+
+<div class="promo-card">
+
+<h3>Terça Maluca</h3>
+
+<p>
+50% OFF
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- EM CARTAZ -->
+<!-- ========================= -->
+
+<section id="cartaz">
+
+<h2 class="section-main">
+Em Cartaz
+</h2>
+
+<div class="movies-grid" id="nowShowing">
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CONTATO -->
+<!-- ========================= -->
+
+<footer id="contato">
+
+<div class="footer-content">
+
+<div>
+
+<h3>Cine Premium</h3>
+
+<p>
+A maior experiência de cinema online.
+</p>
+
+</div>
+
+<div>
+
+<h4>Contato</h4>
+
+<p>contato@cinepremium.com</p>
+<p>(11) 99999-9999</p>
+
+</div>
+
+<div>
+
+<h4>Redes Sociais</h4>
+
+<i class="fab fa-instagram"></i>
+<i class="fab fa-facebook"></i>
+<i class="fab fa-youtube"></i>
+
+</div>
+
+</div>
+
+<p class="copyright">
+© 2026 Cine Premium
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
